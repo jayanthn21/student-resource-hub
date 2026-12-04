@@ -1,123 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Student Resource Hub</title>
 
-    <!-- Connect CSS file -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Main dashboard -->
     <div class="dashboard">
 
         <!-- Sidebar -->
         <aside class="sidebar">
 
-            <h2>SRH</h2>
-            <p>Student Resource Hub</p>
+            <div class="logo">
+                <span class="logo-icon">SR</span>
+                <h2>Resource Hub</h2>
+            </div>
+
+            <p class="menu-title">MENU</p>
 
             <nav>
-                <a href="#" class="active">Dashboard</a>
-                <a href="#">Study Notes</a>
-                <a href="#">Question Papers</a>
-                <a href="#">Lab Programs</a>
-                <a href="#">E-Books</a>
-                <a href="#">Bookmarks</a>
+                <a href="#" class="nav-link active">🏠 Dashboard</a>
+                <a href="#subjects" class="nav-link">📚 Subjects</a>
+                <a href="#resources" class="nav-link">📄 Study Materials</a>
+                <a href="#resources" class="nav-link">📝 Question Papers</a>
+                <a href="#resources" class="nav-link">🔬 Lab Manuals</a>
             </nav>
+
+            <div class="sidebar-bottom">
+                <p>Student Resource Hub</p>
+                <small>Learn. Share. Grow.</small>
+            </div>
 
         </aside>
 
-        <!-- Main content -->
+
+        <!-- Main Content -->
         <main class="main-content">
 
-            <!-- Top navigation -->
             <header class="topbar">
-                <h2>Dashboard</h2>
-                <p>Engineering Student Portal</p>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your learning space!</p>
+                </div>
+
+                <div class="profile">
+                    <span>🎓</span>
+                    <div>
+                        <strong>Student</strong>
+                        <small>Engineering Student</small>
+                    </div>
+                </div>
             </header>
 
-            <!-- Welcome section -->
+
+            <!-- Welcome Section -->
             <section class="welcome">
-                <h1>Welcome to Student Resource Hub!</h1>
-                <p>
-                    Your one-stop destination for engineering
-                    study materials and resources.
-                </p>
+                <div>
+                    <p>YOUR LEARNING COMPANION</p>
+                    <h2>Find everything you need to learn.</h2>
+                    <p>
+                        Explore notes, question papers and
+                        lab materials shared by students.
+                    </p>
+                    <a href="#resources" class="explore-btn">
+                        Explore Resources →
+                    </a>
+                </div>
             </section>
+
 
             <!-- Statistics -->
             <section class="stats">
 
                 <div class="stat-card">
-                    <h3>Study Notes</h3>
-                    <p>120+</p>
+                    <span>📚</span>
+                    <h2>120+</h2>
+                    <p>Study Materials</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Question Papers</h3>
-                    <p>80+</p>
+                    <span>📝</span>
+                    <h2>45+</h2>
+                    <p>Question Papers</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Lab Programs</h3>
-                    <p>50+</p>
+                    <span>🔬</span>
+                    <h2>30+</h2>
+                    <p>Lab Manuals</p>
                 </div>
 
             </section>
 
+
             <!-- Search -->
             <section class="search-section">
-                <h2>Find Your Study Materials</h2>
+                <h2>Find Study Materials</h2>
 
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Search notes, subjects, papers..."
+                    placeholder="Search subjects or resources..."
                 >
             </section>
 
-            <!-- Resource categories -->
-            <section class="resources">
 
-                <h2>Explore Resources</h2>
+            <!-- Subjects -->
+            <section id="subjects" class="section">
 
-                <div class="resource-grid">
+                <h2>Browse Categories</h2>
 
-                    <div class="resource-card">
-                        <h3>📚 Study Notes</h3>
-                        <p>Access subject-wise notes.</p>
-                    </div>
+                <div class="categories">
 
-                    <div class="resource-card">
-                        <h3>📝 Question Papers</h3>
-                        <p>Practice previous year papers.</p>
-                    </div>
+                    <button class="category-card" data-category="Notes">
+                        📚
+                        <strong>Notes</strong>
+                        <small>Subject notes</small>
+                    </button>
 
-                    <div class="resource-card">
-                        <h3>💻 Lab Programs</h3>
-                        <p>Find practical programs.</p>
-                    </div>
+                    <button class="category-card" data-category="Papers">
+                        📝
+                        <strong>Question Papers</strong>
+                        <small>Previous papers</small>
+                    </button>
 
-                    <div class="resource-card">
-                        <h3>📖 E-Books</h3>
-                        <p>Explore engineering books.</p>
-                    </div>
+                    <button class="category-card" data-category="Labs">
+                        🔬
+                        <strong>Lab Manuals</strong>
+                        <small>Practical materials</small>
+                    </button>
+
+                </div>
+            </section>
+
+
+            <!-- Resources -->
+            <section id="resources" class="section">
+
+                <h2>Recent Resources</h2>
+
+                <div id="resourceList" class="resource-list">
+
+                    <article class="resource-card" data-category="Notes">
+                        <span class="resource-icon">📘</span>
+                        <div>
+                            <h3>Engineering Mathematics</h3>
+                            <p>Semester 2 • Notes • PDF</p>
+                        </div>
+                        <span class="tag">Notes</span>
+                    </article>
+
+                    <article class="resource-card" data-category="Papers">
+                        <span class="resource-icon">📄</span>
+                        <div>
+                            <h3>Programming in C</h3>
+                            <p>Semester 1 • Previous Paper</p>
+                        </div>
+                        <span class="tag">Papers</span>
+                    </article>
+
+                    <article class="resource-card" data-category="Labs">
+                        <span class="resource-icon">🔬</span>
+                        <div>
+                            <h3>Computer Programming Lab</h3>
+                            <p>Semester 1 • Lab Manual</p>
+                        </div>
+                        <span class="tag">Labs</span>
+                    </article>
 
                 </div>
 
+                <p id="noResults" hidden>
+                    No matching resources found.
+                </p>
+
             </section>
+
+            <footer>
+                © 2026 Student Resource Hub. Built for students.
+            </footer>
 
         </main>
 
     </div>
 
-    <!-- Connect JavaScript file -->
     <script src="js/script.js"></script>
 
 </body>
