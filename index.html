@@ -1,204 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Student Resource Hub</title>
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Resource Hub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">📚</span><div><strong>Resource Hub</strong><small>STUDENT PORTAL</small></div></div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+        <a class="nav-link" href="#resources">▤ Resources</a>
+        <a class="nav-link" href="#bookmarks">★ My Bookmarks</a>
+        <a class="nav-link admin-only hidden" href="#admin">⚙ Admin Panel</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Learning workspace</span></div>
+    </aside>
 
-    <div class="dashboard">
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">STUDENT RESOURCE HUB</span><h1>Welcome back<span class="accent">.</span></h1></div>
+        <div class="user-actions"><span id="userGreeting" class="user-greeting">Guest student</span><button id="authOpen" class="btn btn-outline">Login / Register</button><button id="logoutBtn" class="btn btn-outline hidden">Logout</button></div>
+      </header>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+      <section id="dashboard" class="section">
+        <div class="hero">
+          <div><p class="eyebrow">YOUR LEARNING, ORGANIZED</p><h2>Everything you need<br>to <span class="accent">study smarter.</span></h2><p class="hero-copy">Find notes, question papers, and lab manuals in one place.</p><a href="#resources" class="btn btn-primary">Explore resources <span>→</span></a></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-stack">📘<br>📗<br>📙</div><div class="floating-star">✦</div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><p>Total Resources</p><strong id="resourceCount">0</strong></article>
+          <article class="stat-card"><span class="stat-icon purple">★</span><p>My Bookmarks</p><strong id="bookmarkCount">0</strong></article>
+          <article class="stat-card"><span class="stat-icon teal">▣</span><p>Categories</p><strong id="categoryCount">0</strong></article>
+        </div>
+      </section>
 
-            <div class="logo">
-                <span class="logo-icon">SR</span>
-                <h2>Resource Hub</h2>
-            </div>
+      <section id="resources" class="section">
+        <div class="section-heading"><div><p class="eyebrow">LIBRARY</p><h2>Browse resources</h2></div><span class="section-note">Find your next study material</span></div>
+        <div class="search-row"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search subjects, semesters, or resources..."><button id="clearSearch" class="btn btn-outline">Clear</button></div>
+        <div class="filter-row"><button class="filter-btn active" data-category="All">All</button><button class="filter-btn" data-category="Notes">Notes</button><button class="filter-btn" data-category="Papers">Question Papers</button><button class="filter-btn" data-category="Labs">Lab Manuals</button></div>
+        <div id="resourceList" class="resource-grid"></div>
+        <p id="noResults" class="empty-state hidden">No resources match your search.</p>
+      </section>
 
-            <p class="menu-title">MENU</p>
+      <section id="bookmarks" class="section">
+        <div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>My Bookmarks</h2></div></div>
+        <div id="bookmarkList" class="resource-grid"><p class="empty-state">Login to view your saved resources.</p></div>
+      </section>
 
-            <nav>
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="#study-notes">Study Notes</a>
-                <a href="#question-papers">Question Papers</a>
-                <a href="#lab-programs">Lab Programs</a>
-                <a href="#ebooks">E-Books</a>
-                <a href="#bookmarks">Bookmarks</a>
-            </nav>
+      <section id="admin" class="section admin-only hidden">
+        <div class="section-heading"><div><p class="eyebrow">MANAGE LIBRARY</p><h2>Admin panel</h2></div></div>
+        <form id="resourceForm" class="admin-form">
+          <input type="hidden" id="resourceId">
+          <label>Resource title<input id="resourceTitle" required placeholder="e.g. Engineering Mathematics"></label>
+          <label>Semester<select id="resourceSemester" required><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select></label>
+          <label>Category<select id="resourceCategory" required><option>Notes</option><option>Papers</option><option>Labs</option></select></label>
+          <label>Format<input id="resourceFormat" required placeholder="PDF / Previous Paper / Lab Manual"></label>
+          <label class="wide">Description<textarea id="resourceDescription" rows="2" placeholder="Short description"></textarea></label>
+          <label class="wide">Resource URL<input id="resourceLink" type="url" placeholder="https://..."></label>
+          <div class="form-actions wide"><button class="btn btn-primary" type="submit" id="resourceSubmit">Add resource</button><button class="btn btn-outline" type="button" id="resourceCancel">Cancel edit</button></div>
+        </form>
+        <div id="adminResourceList" class="admin-list"></div>
+      </section>
+      <footer>Made for students, built for better learning. <span>© Student Resource Hub</span></footer>
+    </main>
+  </div>
 
-            <div class="sidebar-bottom">
-                <p>Student Resource Hub</p>
-                <small>Learn. Share. Grow.</small>
-            </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="main-content" id="dashboard">
-
-            <header class="topbar">
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome to your learning space!</p>
-                </div>
-
-                <div class="profile">
-                    <span>🎓</span>
-                    <div>
-                        <strong>Student</strong>
-                        <small>Engineering Student</small>
-                    </div>
-                </div>
-            </header>
-
-
-            <!-- Welcome Section -->
-            <section class="welcome">
-                <div>
-                    <p>YOUR LEARNING COMPANION</p>
-                    <h2>Find everything you need to learn.</h2>
-                    <p>
-                        Explore notes, question papers and
-                        lab materials shared by students.
-                    </p>
-                    <a href="#resources" class="explore-btn">
-                        Explore Resources →
-                    </a>
-                </div>
-            </section>
-
-
-            <!-- Statistics -->
-            <section class="stats">
-
-                <div class="stat-card">
-                    <span>📚</span>
-                    <h2>120+</h2>
-                    <p>Study Materials</p>
-                </div>
-
-                <div class="stat-card">
-                    <span>📝</span>
-                    <h2>45+</h2>
-                    <p>Question Papers</p>
-                </div>
-
-                <div class="stat-card">
-                    <span>🔬</span>
-                    <h2>30+</h2>
-                    <p>Lab Manuals</p>
-                </div>
-
-            </section>
-
-
-            <!-- Search -->
-            <section class="search-section">
-                <h2>Find Study Materials</h2>
-
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search subjects or resources..."
-                >
-            </section>
-
-
-            <!-- Subjects -->
-            <section id="subjects" class="section">
-
-                <h2>Browse Categories</h2>
-
-                <div class="categories">
-
-                    <button class="category-card" data-category="Notes">
-                        📚
-                        <strong>Notes</strong>
-                        <small>Subject notes</small>
-                    </button>
-
-                    <button class="category-card" data-category="Papers">
-                        📝
-                        <strong>Question Papers</strong>
-                        <small>Previous papers</small>
-                    </button>
-
-                    <button class="category-card" data-category="Labs">
-                        🔬
-                        <strong>Lab Manuals</strong>
-                        <small>Practical materials</small>
-                    </button>
-
-                </div>
-            </section>
-
-
-            <!-- Resources -->
-            <section id="resources" class="section">
-
-                <h2>Recent Resources</h2>
-
-                <div id="resourceList" class="resource-list">
-
-                    <article class="resource-card" data-category="Notes">
-                        <span class="resource-icon">📘</span>
-                        <div>
-                            <h3>Engineering Mathematics</h3>
-                            <p>Semester 2 • Notes • PDF</p>
-                        </div>
-                        <span class="tag">Notes</span>
-                    </article>
-
-                    <article class="resource-card" data-category="Papers">
-                        <span class="resource-icon">📄</span>
-                        <div>
-                            <h3>Programming in C</h3>
-                            <p>Semester 1 • Previous Paper</p>
-                        </div>
-                        <span class="tag">Papers</span>
-                    </article>
-
-                    <article class="resource-card" data-category="Labs">
-                        <span class="resource-icon">🔬</span>
-                        <div>
-                            <h3>Computer Programming Lab</h3>
-                            <p>Semester 1 • Lab Manual</p>
-                        </div>
-                        <span class="tag">Labs</span>
-                    </article>
-
-                </div>
-
-                <p id="noResults" hidden>
-                    No matching resources found.
-                </p>
-
-            </section>
-
-            <footer>
-                © 2026 Student Resource Hub. Built for students.
-            </footer>
-
-            <!-- Bookmarks Section -->
-<section id="bookmarks" class="section">
-    <h2>My Bookmarks</h2>
-
-    <div id="bookmarkList" class="resource-list">
-        <p>No bookmarks saved yet.</p>
-    </div>
-</section>
-        </main>
-
-    </div>
-
-    <script src="js/script.js"></script>
-
+  <dialog id="authDialog" class="auth-dialog">
+    <button id="authClose" class="dialog-close" aria-label="Close">×</button>
+    <p class="eyebrow">STUDENT ACCESS</p><h2 id="authTitle">Welcome back</h2><p class="dialog-subtitle" id="authSubtitle">Login to bookmark your resources.</p>
+    <form id="authForm">
+      <label id="nameField" class="hidden">Full name<input id="authName" autocomplete="name" placeholder="Your name"></label>
+      <label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <p id="authError" class="form-error"></p><button class="btn btn-primary full-width" type="submit" id="authSubmit">Login</button>
+    </form>
+    <p class="switch-auth"><span id="switchText">New here?</span> <button id="authSwitch" type="button">Create an account</button></p>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/script.js"></script>
 </body>
 </html>
