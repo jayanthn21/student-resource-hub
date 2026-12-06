@@ -69,12 +69,12 @@ http://localhost:3000
 
 👨‍💻 Admin Demo Account
 
-- Email: "admin@resourcehub.local"
-- Password: "Admin@123"
+- Email: "***************"
+- Password: "*******"
 
 The admin account can be used to manage academic resources.
 
-Note: Change the demo admin password and session secret before deploying the project publicly.
+
 
 🎯 Project Purpose
 
