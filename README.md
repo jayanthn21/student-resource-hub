@@ -82,6 +82,15 @@ The Student Resource Hub is designed to make academic materials easily accessibl
 
 👨‍🎓 Author
 
-Jayanth
+Jayanth n
+student at AMC Engineering College
 
 GitHub: "jayanthn21" (https://github.com/jayanthn21)
+
+The photos of the website are in the screenshot folder.
+
+The admin portal can only be accessed by the one having the admin id and password. 
+
+The admin is the only person who can edit the website for all users.
+
+The user can add resources for themselves and not for others using the website.
